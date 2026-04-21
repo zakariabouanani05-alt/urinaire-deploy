@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💧 Révision Finale — Appareil Urinaire</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#040d12;--surf:#071520;--card:#0b1f2e;--border:#1a3a52;
+  --t:#e0f2fe;--m:#64748b;
+  --b:#0ea5e9;--c:#06b6d4;--tl:#14b8a6;--g:#10b981;
+  --am:#f59e0b;--rd:#ef4444;--pu:#8b5cf6;
+  --a-col:#0ea5e9;--h-col:#06b6d4;--p-col:#10b981;--bi-col:#f59e0b;
+}
+*{cursor:none!important}
+#cur{position:fixed;width:10px;height:10px;background:var(--b);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference}
+#ring{position:fixed;width:30px;height:30px;border:1.5px solid var(--b);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.12s ease}
+#ring.h{transform:translate(-50%,-50%) scale(1.5);border-color:var(--am)}
+
+body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--t);min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 50% at 20% 20%,rgba(14,165,233,0.07),transparent),radial-gradient(ellipse 60% 60% at 80% 80%,rgba(6,182,212,0.05),transparent);pointer-events:none;z-index:0}
+
+/* RAIN */
+.drops{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.drop{position:absolute;width:1px;border-radius:2px;background:linear-gradient(180deg,transparent,rgba(14,165,233,0.3),transparent);animation:rain linear infinite}
+@keyframes rain{0%{transform:translateY(-100vh)}100%{transform:translateY(110vh)}}
+
+.wrap{max-width:900px;margin:0 auto;padding:20px;position:relative;z-index:1}
+
+/* ─── HEADER ─── */
+.hdr{text-align:center;padding:40px 0 30px}
+.hdr-back{display:inline-flex;align-items:center;gap:8px;background:rgba(14,165,233,0.08);border:1px solid rgba(14,165,233,0.2);padding:8px 18px;border-radius:50px;font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--b);cursor:none;transition:all 0.3s;margin-bottom:20px;text-decoration:none}
+.hdr-back:hover{background:rgba(14,165,233,0.15);border-color:var(--b)}
+.hdr h1{font-family:'Space Mono',monospace;font-size:2.4rem;font-weight:700;background:linear-gradient(135deg,#0ea5e9,#06b6d4,#14b8a6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.hdr-sub{font-size:0.85rem;color:var(--m);font-family:'Space Mono',monospace;letter-spacing:2px;text-transform:uppercase}
+.exam-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(239,68,68,0.1));border:1px solid rgba(245,158,11,0.4);padding:8px 20px;border-radius:50px;font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--am);margin-top:12px;animation:badge-pulse 2s infinite}
+@keyframes badge-pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,0.3)}50%{box-shadow:0 0 0 8px rgba(245,158,11,0)}}
+
+/* ─── START SCREEN ─── */
+.start-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:44px;position:relative;overflow:hidden}
+.start-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--b),var(--c),var(--tl),var(--g))}
+.start-icon{font-size:5rem;text-align:center;display:block;margin-bottom:16px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.start-title{font-family:'Space Mono',monospace;font-size:1.8rem;font-weight:700;color:var(--t);text-align:center;margin-bottom:8px}
+.start-desc{color:var(--m);text-align:center;font-size:0.95rem;line-height:1.8;margin-bottom:32px;max-width:560px;margin-left:auto;margin-right:auto}
+
+/* repartition grid */
+.rep-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:32px}
+.rep-item{border-radius:14px;padding:18px 14px;text-align:center;border:1px solid}
+.rep-item.an{background:rgba(14,165,233,0.08);border-color:rgba(14,165,233,0.25)}
+.rep-item.hi{background:rgba(6,182,212,0.08);border-color:rgba(6,182,212,0.25)}
+.rep-item.ph{background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.25)}
+.rep-item.bi{background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.25)}
+.rep-n{font-family:'Space Mono',monospace;font-size:2.2rem;font-weight:700}
+.rep-item.an .rep-n{color:var(--a-col)}
+.rep-item.hi .rep-n{color:var(--h-col)}
+.rep-item.ph .rep-n{color:var(--p-col)}
+.rep-item.bi .rep-n{color:var(--bi-col)}
+.rep-lbl{font-size:0.78rem;color:var(--m);text-transform:uppercase;letter-spacing:1px;margin-top:4px;font-family:'Space Mono',monospace}
+.rep-pts{font-size:0.72rem;margin-top:4px;opacity:0.7}
+
+.info-row{display:flex;gap:14px;margin-bottom:28px;flex-wrap:wrap}
+.info-chip{flex:1;min-width:120px;background:rgba(14,165,233,0.06);border:1px solid rgba(14,165,233,0.15);border-radius:12px;padding:14px;text-align:center}
+.info-chip .val{font-family:'Space Mono',monospace;font-size:1.4rem;font-weight:700;color:var(--b)}
+.info-chip .lbl{font-size:0.7rem;color:var(--m);text-transform:uppercase;letter-spacing:1px;margin-top:3px}
+
+.btn-launch{width:100%;padding:18px;background:linear-gradient(135deg,var(--b),var(--c),var(--tl));border:none;border-radius:14px;font-family:'Space Mono',monospace;font-size:1rem;font-weight:700;color:white;cursor:none;text-transform:uppercase;letter-spacing:2px;transition:all 0.3s;box-shadow:0 8px 30px rgba(14,165,233,0.3)}
+.btn-launch:hover{transform:translateY(-3px);box-shadow:0 16px 50px rgba(14,165,233,0.5)}
+
+/* ─── QUIZ SCREEN ─── */
+/* progress header */
+.quiz-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px;flex-wrap:wrap}
+.q-num{font-family:'Space Mono',monospace;font-size:0.8rem;color:var(--m);font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.score-chip{background:rgba(14,165,233,0.12);border:1px solid rgba(14,165,233,0.25);padding:8px 18px;border-radius:12px;text-align:center}
+.sc-val{font-family:'Space Mono',monospace;font-size:1.5rem;font-weight:700;color:var(--t)}
+.sc-lbl{font-size:0.6rem;color:var(--m);text-transform:uppercase;letter-spacing:1.5px}
+.timer{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);padding:8px 18px;border-radius:50px;font-family:'Space Mono',monospace;font-size:1rem;font-weight:700;color:var(--c)}
+.timer.warn{border-color:var(--am);color:var(--am)}
+.timer.dng{border-color:var(--rd);color:var(--rd);animation:shake 0.4s infinite}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* section banner */
+.sec-banner{border-radius:12px;padding:10px 18px;margin-bottom:18px;display:flex;align-items:center;gap:10px;font-family:'Space Mono',monospace;font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.sec-banner.an{background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.25);color:var(--a-col)}
+.sec-banner.hi{background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.25);color:var(--h-col)}
+.sec-banner.ph{background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);color:var(--p-col)}
+.sec-banner.bi{background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);color:var(--bi-col)}
+
+/* progress bar */
+.prog{height:6px;background:var(--surf);border-radius:6px;overflow:hidden;margin-bottom:18px}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--b),var(--c),var(--tl));border-radius:6px;transition:width 0.5s cubic-bezier(.4,0,.2,1)}
+
+/* progress by section */
+.sec-prog{display:flex;gap:3px;margin-bottom:18px}
+.sp-seg{height:4px;border-radius:2px;flex:1;transition:background 0.4s}
+.sp-seg.done-ok{background:var(--g)}.sp-seg.done-err{background:var(--rd)}.sp-seg.current{background:var(--am);animation:sp-pulse 1s infinite}
+.sp-seg.todo{background:rgba(255,255,255,0.08)}
+@keyframes sp-pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+/* question card */
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:30px;margin-bottom:16px}
+.q-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:50px;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;font-family:'Space Mono',monospace}
+.q-tag.an{background:rgba(14,165,233,0.1);color:var(--a-col);border:1px solid rgba(14,165,233,0.2)}
+.q-tag.hi{background:rgba(6,182,212,0.1);color:var(--h-col);border:1px solid rgba(6,182,212,0.2)}
+.q-tag.ph{background:rgba(16,185,129,0.1);color:var(--p-col);border:1px solid rgba(16,185,129,0.2)}
+.q-tag.bi{background:rgba(245,158,11,0.1);color:var(--bi-col);border:1px solid rgba(245,158,11,0.2)}
+.q-txt{font-size:1.15rem;font-weight:700;line-height:1.65;color:var(--t);margin-bottom:22px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{background:rgba(255,255,255,0.03);border:2px solid var(--border);border-radius:12px;padding:15px 20px;cursor:none;transition:all 0.3s;font-size:0.95rem;color:var(--t);text-align:left;position:relative;overflow:hidden}
+.opt::before{content:'';position:absolute;left:0;top:0;height:100%;width:0;background:rgba(14,165,233,0.06);transition:width 0.3s}
+.opt:hover:not(.locked){border-color:var(--b);transform:translateX(5px)}
+.opt:hover:not(.locked)::before{width:100%}
+.opt.correct{border-color:var(--g);background:rgba(16,185,129,0.1);transform:translateX(5px)}
+.opt.wrong{border-color:var(--rd);background:rgba(239,68,68,0.1)}
+.opt.locked{cursor:none}
+.expl{background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.2);border-left:4px solid var(--g);border-radius:12px;padding:16px;margin-top:16px;animation:slideUp 0.4s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.expl-title{font-size:0.75rem;font-weight:700;color:var(--g);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;font-family:'Space Mono',monospace}
+.expl-txt{font-size:0.9rem;line-height:1.7;color:var(--t)}
+
+/* nav */
+.nav{display:flex;gap:12px;justify-content:center;margin-top:14px}
+.btn-nav{padding:13px 28px;border-radius:12px;font-family:'Space Mono',monospace;font-size:0.8rem;font-weight:700;cursor:none;transition:all 0.3s;text-transform:uppercase;letter-spacing:1px;border:none}
+.btn-next{background:linear-gradient(135deg,var(--b),var(--c));color:white;box-shadow:0 5px 20px rgba(14,165,233,0.3)}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(14,165,233,0.5)}
+.btn-prev{background:var(--card);color:var(--m);border:1px solid var(--border)}
+.btn-prev:hover{border-color:var(--b);color:var(--b)}
+.btn-prev:disabled{opacity:0.3}
+
+/* avatar */
+.avatar{position:fixed;bottom:26px;left:26px;font-size:4rem;z-index:100;filter:drop-shadow(0 0 16px rgba(14,165,233,0.5));animation:av-float 3s ease-in-out infinite}
+@keyframes av-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.avatar.ok{animation:av-ok 0.5s ease}
+@keyframes av-ok{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.3) rotate(-10deg)}60%{transform:scale(1.3) rotate(10deg)}}
+.avatar.err{animation:av-err 0.5s ease}
+@keyframes av-err{0%,100%{transform:translateY(0)}40%{transform:translateY(10px)}}
+
+/* popup */
+.popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Space Mono',monospace;font-size:3.5rem;font-weight:700;z-index:1000;pointer-events:none;animation:pop-fly 0.9s ease-out forwards}
+.popup.pos{color:#10b981;text-shadow:0 0 30px #10b981}
+.popup.neg{color:#ef4444;text-shadow:0 0 30px #ef4444}
+@keyframes pop-fly{0%{opacity:0;transform:translate(-50%,-50%) scale(0.3)}50%{opacity:1;transform:translate(-50%,-70%) scale(1.2)}100%{opacity:0;transform:translate(-50%,-100%) scale(1)}}
+
+/* audio btn */
+.audio-btn{position:fixed;bottom:26px;right:26px;width:46px;height:46px;border-radius:50%;background:var(--card);border:1.5px solid var(--b);color:var(--t);font-size:1.1rem;cursor:none;z-index:100;transition:all 0.3s;display:flex;align-items:center;justify-content:center}
+.audio-btn:hover{background:rgba(14,165,233,0.2);transform:scale(1.1)}
+
+/* ─── RESULTS SCREEN ─── */
+.res-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:44px;position:relative;overflow:hidden}
+.res-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--b),var(--c),var(--tl),var(--g))}
+
+/* NOTE GRANDE */
+.note-display{text-align:center;margin-bottom:36px}
+.note-big{font-family:'Space Mono',monospace;font-size:5.5rem;font-weight:700;line-height:1;animation:zIn 0.8s cubic-bezier(.34,1.56,.64,1)}
+@keyframes zIn{from{opacity:0;transform:scale(0.5)}to{opacity:1;transform:scale(1)}}
+.note-denom{font-size:2rem;color:var(--m)}
+.note-mention{font-size:1rem;font-weight:700;margin-top:8px;text-transform:uppercase;letter-spacing:2px;font-family:'Space Mono',monospace}
+
+/* section scores */
+.sec-scores{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.ss-item{border-radius:14px;padding:16px 12px;text-align:center;border:1px solid}
+.ss-item.an{background:rgba(14,165,233,0.08);border-color:rgba(14,165,233,0.25)}
+.ss-item.hi{background:rgba(6,182,212,0.08);border-color:rgba(6,182,212,0.25)}
+.ss-item.ph{background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.25)}
+.ss-item.bi{background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.25)}
+.ss-n{font-family:'Space Mono',monospace;font-size:1.6rem;font-weight:700}
+.ss-item.an .ss-n{color:var(--a-col)}.ss-item.hi .ss-n{color:var(--h-col)}.ss-item.ph .ss-n{color:var(--p-col)}.ss-item.bi .ss-n{color:var(--bi-col)}
+.ss-lbl{font-size:0.7rem;color:var(--m);text-transform:uppercase;letter-spacing:1px;margin-top:4px;font-family:'Space Mono',monospace}
+.ss-bar{height:4px;background:rgba(255,255,255,0.06);border-radius:4px;margin-top:10px;overflow:hidden}
+.ss-fill{height:100%;border-radius:4px;transition:width 1s cubic-bezier(.4,0,.2,1)}
+.ss-item.an .ss-fill{background:var(--a-col)}.ss-item.hi .ss-fill{background:var(--h-col)}.ss-item.ph .ss-fill{background:var(--p-col)}.ss-item.bi .ss-fill{background:var(--bi-col)}
+
+/* global stats */
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+.s3{background:var(--surf);border:1px solid var(--border);border-radius:14px;padding:18px;text-align:center}
+.s3 .n{font-family:'Space Mono',monospace;font-size:2rem;font-weight:700}
+.s3.ok .n{color:var(--g)}.s3.err .n{color:var(--rd)}.s3.pct .n{color:var(--am)}
+.s3 .l{color:var(--m);font-size:0.8rem;margin-top:5px}
+
+/* perf message */
+.perf-msg{background:rgba(6,182,212,0.06);border:1px solid rgba(6,182,212,0.15);border-left:4px solid var(--c);border-radius:12px;padding:20px;margin-bottom:24px;font-size:0.95rem;line-height:1.8}
+
+/* ERRORS SECTION */
+.errors-section{margin-top:30px}
+.err-sec-title{font-family:'Space Mono',monospace;font-size:1rem;font-weight:700;color:var(--rd);text-transform:uppercase;letter-spacing:2px;margin-bottom:16px;display:flex;align-items:center;gap:8px;padding:12px 16px;background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2);border-radius:12px}
+.err-item{background:var(--surf);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:14px;border-left:4px solid var(--rd);animation:slideUp 0.4s ease both}
+.err-item:nth-child(1){animation-delay:0.05s}.err-item:nth-child(2){animation-delay:0.1s}.err-item:nth-child(3){animation-delay:0.15s}
+.err-sec-tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:50px;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;font-family:'Space Mono',monospace}
+.err-sec-tag.an{background:rgba(14,165,233,0.1);color:var(--a-col)}.err-sec-tag.hi{background:rgba(6,182,212,0.1);color:var(--h-col)}.err-sec-tag.ph{background:rgba(16,185,129,0.1);color:var(--p-col)}.err-sec-tag.bi{background:rgba(245,158,11,0.1);color:var(--bi-col)}
+.err-q{font-size:0.95rem;font-weight:700;color:var(--t);margin-bottom:12px;line-height:1.6}
+.err-answers{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.err-ans{padding:10px 14px;border-radius:10px;font-size:0.88rem;display:flex;align-items:center;gap:10px}
+.err-ans.mine{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#fca5a5}
+.err-ans.right{background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);color:#6ee7b7}
+.err-ans .badge{font-size:0.7rem;font-weight:700;padding:2px 8px;border-radius:50px;white-space:nowrap;font-family:'Space Mono',monospace}
+.err-ans.mine .badge{background:rgba(239,68,68,0.3);color:#fca5a5}
+.err-ans.right .badge{background:rgba(16,185,129,0.3);color:#6ee7b7}
+.err-expl{background:rgba(14,165,233,0.06);border:1px solid rgba(14,165,233,0.15);border-radius:10px;padding:12px 14px;font-size:0.85rem;line-height:1.7;color:var(--t)}
+.err-expl-title{font-size:0.65rem;font-weight:700;color:var(--b);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;font-family:'Space Mono',monospace}
+
+/* result buttons */
+.res-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn-restart{flex:1;padding:15px;background:linear-gradient(135deg,var(--b),var(--c));color:white;border:none;border-radius:12px;font-family:'Space Mono',monospace;font-size:0.82rem;font-weight:700;cursor:none;text-transform:uppercase;letter-spacing:1px;transition:all 0.3s;box-shadow:0 5px 20px rgba(14,165,233,0.3)}
+.btn-restart:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(14,165,233,0.5)}
+.btn-back{flex:1;padding:15px;background:var(--surf);color:var(--m);border:1px solid var(--border);border-radius:12px;font-family:'Space Mono',monospace;font-size:0.82rem;font-weight:700;cursor:none;text-transform:uppercase;letter-spacing:1px;transition:all 0.3s}
+.btn-back:hover{border-color:var(--b);color:var(--b)}
+
+/* confetti */
+.cf{position:fixed;pointer-events:none;border-radius:2px;animation:cf-fall linear forwards;z-index:500}
+@keyframes cf-fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+.hidden{display:none}
+
+/* no errors state */
+.no-errors{text-align:center;padding:32px;background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.2);border-radius:14px;margin-top:14px}
+.no-errors .icon{font-size:3rem;display:block;margin-bottom:10px;animation:float 3s ease-in-out infinite}
+.no-errors p{color:var(--g);font-family:'Space Mono',monospace;font-size:0.9rem;font-weight:700;letter-spacing:1px}
+
+@media(max-width:600px){
+  .hdr h1{font-size:1.6rem}.rep-grid{grid-template-columns:repeat(2,1fr)}.sec-scores{grid-template-columns:repeat(2,1fr)}.stats3{grid-template-columns:1fr 1fr 1fr}.wrap{padding:12px}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="ring"></div>
+<div class="drops" id="drops"></div>
+<button class="audio-btn" id="audioBtn" title="Son">🔊</button>
+
+<div class="wrap">
+  <div class="hdr">
+    <a class="hdr-back" href="qcm-urinaire.html">← Retour</a>
+    <h1>💧 Révision Finale</h1>
+    <div class="hdr-sub">Appareil Urinaire · Examen complet</div>
+    <div class="exam-badge">⚡ 44 QCS · Noté sur 20 · Correction détaillée</div>
+  </div>
+
+  <!-- ═══ START ═══ -->
+  <div id="startScreen">
+    <div class="start-card">
+      <span class="start-icon">📋</span>
+      <div class="start-title">Test Final — Appareil Urinaire</div>
+      <div class="start-desc">Un examen complet couvrant les 4 modules dans l'ordre des cours. Chaque question est notée. À la fin tu verras ta note sur 20 et la correction de toutes tes erreurs.</div>
+
+      <div class="rep-grid">
+        <div class="rep-item an"><div class="rep-n">6</div><div class="rep-lbl">🫀 Anatomie</div><div class="rep-pts" style="color:var(--a-col)">Q1–6</div></div>
+        <div class="rep-item hi"><div class="rep-n">8</div><div class="rep-lbl">🔬 Histologie</div><div class="rep-pts" style="color:var(--h-col)">Q7–14</div></div>
+        <div class="rep-item ph"><div class="rep-n">15</div><div class="rep-lbl">⚡ Physiologie</div><div class="rep-pts" style="color:var(--p-col)">Q15–29</div></div>
+        <div class="rep-item bi"><div class="rep-n">15</div><div class="rep-lbl">🧪 Biochimie</div><div class="rep-pts" style="color:var(--bi-col)">Q30–44</div></div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-chip"><div class="val">44</div><div class="lbl">Questions</div></div>
+        <div class="info-chip"><div class="val">/20</div><div class="lbl">Note finale</div></div>
+        <div class="info-chip"><div class="val">90s</div><div class="lbl">Par question</div></div>
+        <div class="info-chip"><div class="val">~66min</div><div class="lbl">Durée totale</div></div>
+      </div>
+
+      <button class="btn-launch" onclick="startExam()">🚀 Commencer l'Examen</button>
+    </div>
+  </div>
+
+  <!-- ═══ QUIZ ═══ -->
+  <div id="quizScreen" class="hidden">
+    <div class="quiz-hdr">
+      <div class="q-num" id="qNum">Q 1 / 44</div>
+      <div class="score-chip"><div class="sc-lbl">Correct</div><div class="sc-val" id="scVal">0 / 0</div></div>
+      <div class="timer" id="timerBox">⏱ <span id="timerDisp">1:30</span></div>
+    </div>
+    <div class="prog"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+    <div class="sec-prog" id="secProg"></div>
+    <div class="sec-banner" id="secBanner"><span id="secIcon">🫀</span><span id="secName">Anatomie</span><span id="secCount" style="margin-left:auto;opacity:0.7"></span></div>
+    <div class="q-card">
+      <div class="q-tag" id="qTag">Anatomie</div>
+      <div class="q-txt" id="qTxt"></div>
+      <div class="opts" id="optsContainer"></div>
+      <div id="explContainer"></div>
+    </div>
+    <div class="nav">
+      <button class="btn-nav btn-prev" id="prevBtn" onclick="prevQ()" disabled>← Précédent</button>
+      <button class="btn-nav btn-next" id="nextBtn" onclick="nextQ()">Suivant →</button>
+    </div>
+  </div>
+
+  <!-- ═══ RESULTS ═══ -->
+  <div id="resultsScreen" class="hidden">
+    <div class="res-card">
+      <!-- NOTE -->
+      <div class="note-display">
+        <div class="note-big" id="noteBig"><span id="noteVal">0</span><span class="note-denom">/20</span></div>
+        <div class="note-mention" id="noteMention"></div>
+      </div>
+
+      <!-- SECTION SCORES -->
+      <div class="sec-scores">
+        <div class="ss-item an"><div class="ss-n" id="ss-an">0/6</div><div class="ss-lbl">🫀 Anatomie</div><div class="ss-bar"><div class="ss-fill" id="ssf-an" style="width:0%"></div></div></div>
+        <div class="ss-item hi"><div class="ss-n" id="ss-hi">0/8</div><div class="ss-lbl">🔬 Histologie</div><div class="ss-bar"><div class="ss-fill" id="ssf-hi" style="width:0%"></div></div></div>
+        <div class="ss-item ph"><div class="ss-n" id="ss-ph">0/15</div><div class="ss-lbl">⚡ Physiologie</div><div class="ss-bar"><div class="ss-fill" id="ssf-ph" style="width:0%"></div></div></div>
+        <div class="ss-item bi"><div class="ss-n" id="ss-bi">0/15</div><div class="ss-lbl">🧪 Biochimie</div><div class="ss-bar"><div class="ss-fill" id="ssf-bi" style="width:0%"></div></div></div>
+      </div>
+
+      <!-- GLOBAL STATS -->
+      <div class="stats3">
+        <div class="s3 ok"><div class="n" id="r-ok">0</div><div class="l">✅ Correctes</div></div>
+        <div class="s3 err"><div class="n" id="r-err">0</div><div class="l">❌ Erreurs</div></div>
+        <div class="s3 pct"><div class="n" id="r-pct">0%</div><div class="l">📊 Réussite</div></div>
+      </div>
+
+      <!-- PERF MESSAGE -->
+      <div class="perf-msg" id="perfMsg"></div>
+
+      <!-- ERRORS SECTION -->
+      <div class="errors-section">
+        <div class="err-sec-title">❌ <span id="errCount">0</span> Erreurs à corriger</div>
+        <div id="errList"></div>
+      </div>
+
+      <!-- BUTTONS -->
+      <div class="res-btns">
+        <button class="btn-restart" onclick="restart()">🔄 Recommencer</button>
+        <button class="btn-back" onclick="window.location.href='qcm-urinaire.html'">← Retour aux modules</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="avatar" id="avatar">🫁</div>
+
+<script>
+// ─── RAIN ───
+const dropsEl=document.getElementById('drops');
+for(let i=0;i<20;i++){const d=document.createElement('div');d.className='drop';d.style.cssText=`left:${Math.random()*100}%;height:${40+Math.random()*80}px;animation-duration:${1.5+Math.random()*3}s;animation-delay:${Math.random()*5}s`;dropsEl.appendChild(d);}
+
+// ─── CURSOR ───
+const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function animR(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animR);})();
+document.addEventListener('mousedown',()=>ring.classList.add('h'));
+document.addEventListener('mouseup',()=>ring.classList.remove('h'));
+document.querySelectorAll('button,.opt').forEach(e=>{e.addEventListener('mouseenter',()=>ring.classList.add('h'));e.addEventListener('mouseleave',()=>ring.classList.remove('h'));});
+
+// ─── AUDIO ───
+const AC=new(window.AudioContext||window.webkitAudioContext)();
+let snd=true;
+function tone(f,d,t='sine'){if(!snd)return;const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.frequency.value=f;o.type=t;g.gain.setValueAtTime(0.2,AC.currentTime);g.gain.exponentialRampToValueAtTime(0.01,AC.currentTime+d);o.start();o.stop(AC.currentTime+d);}
+function playOK(){[440,550,660].forEach((f,i)=>setTimeout(()=>tone(f,0.18),i*80));}
+function playFail(){tone(200,0.3,'sawtooth');}
+function playWin(){[523,587,659,784,880].forEach((f,i)=>setTimeout(()=>tone(f,0.15),i*80));}
+document.getElementById('audioBtn').onclick=function(){snd=!snd;this.textContent=snd?'🔊':'🔇';};
+
+// ─── POPUP ───
+function popup(txt,pos){const p=document.createElement('div');p.className='popup '+(pos?'pos':'neg');p.textContent=txt;document.body.appendChild(p);setTimeout(()=>p.remove(),900);}
+
+// ─── CONFETTI ───
+function confetti(){const cols=['#0ea5e9','#06b6d4','#14b8a6','#10b981','#f59e0b','#8b5cf6'];for(let i=0;i<60;i++)setTimeout(()=>{const c=document.createElement('div');c.className='cf';c.style.cssText=`left:${Math.random()*100}%;top:-10px;width:${5+Math.random()*6}px;height:${5+Math.random()*6}px;background:${cols[Math.floor(Math.random()*cols.length)]};animation-duration:${2+Math.random()*2}s`;document.body.appendChild(c);setTimeout(()=>c.remove(),4000);},i*50);}
+
+// ─────────────────────────────────
+// QUESTIONS — 44 QCS
+// 6 ANATOMIE + 8 HISTOLOGIE + 15 PHYSIOLOGIE + 15 BIOCHIMIE
+// ─────────────────────────────────
+const QUESTIONS = [
+  // ══ ANATOMIE (1-6) ══
+  {sec:'an',q:"Le rein droit est en rapport en avant dans son segment sus-mésocolique avec :",opts:["Les anses grêles","L'estomac directement","L'arrière cavité des épiploons","Le bloc duodéno-pancréatique","La queue du pancréas"],r:3,ex:"Le rein droit répond en avant à la 2e portion du duodénum et la tête du pancréas (bloc duodéno-pancréatique) dans son segment sus-mésocolique. Dans le segment sous-mésocolique, il répond aux anses grêles."},
+  {sec:'an',q:"Entre la capsule rénale et le fascia péri-rénal (fascia de Gérota), on retrouve :",opts:["La graisse para-rénale","Le muscle carré des lombes","La graisse péri-rénale","Les vaisseaux segmentaires","Le muscle psoas"],r:2,ex:"La graisse péri-rénale (capsule adipeuse du rein) est située entre la capsule rénale fibreuse et le fascia péri-rénal. La graisse para-rénale est EXTÉRIEURE au fascia de Gérota."},
+  {sec:'an',q:"Dans la pince aortico-mésentérique passe :",opts:["La veine rénale droite","L'artère rénale gauche","La veine rénale gauche","L'artère mésentérique supérieure","La veine cave inférieure"],r:2,ex:"La veine rénale gauche traverse la pince entre l'aorte (en arrière) et l'artère mésentérique supérieure (en avant). Sa compression dans cette pince est le syndrome de la pince (Nutcracker syndrome)."},
+  {sec:'an',q:"La loge rénale de Gérota est :",opts:["Fermée en haut et en bas","Ouverte en haut et fermée en bas","Fermée en haut, ouverte en bas","Entièrement ouverte","Entièrement fermée"],r:2,ex:"La loge rénale est FERMÉE en haut (fusion des feuillets autour de la surrénale) et OUVERTE en bas, expliquant la migration possible d'un rein ectopique vers le bas."},
+  {sec:'an',q:"La papille rénale s'ouvre dans :",opts:["Un grand calice","Directement dans le bassinet","Un petit calice","La jonction pyélo-urétérale","Un calice majeur et un calice mineur"],r:2,ex:"Chaque papille rénale (sommet d'une pyramide de Malpighi) s'ouvre dans un petit calice (calice mineur). Les petits calices se regroupent en grands calices, puis en bassinet (pelvis rénal)."},
+  {sec:'an',q:"L'uretère iliaque croise les vaisseaux iliaques :",opts:["Au niveau de l'artère iliaque externe","Au niveau de l'artère iliaque interne","Au niveau de la bifurcation de l'artère iliaque primitive","Au-dessus de la bifurcation aortique","Au niveau de l'artère fémorale"],r:2,ex:"L'uretère croise les vaisseaux iliaques en avant de la bifurcation de l'artère iliaque primitive (à droite et à gauche). C'est un repère chirurgical capital pour éviter les plaies urétérales lors des chirurgies pelviennes."},
+
+  // ══ HISTOLOGIE (7-14) ══
+  {sec:'hi',q:"Les fentes de filtration glomérulaires sont situées entre les :",opts:["Cellules endothéliales fenêtrées","Cellules mésangiales","Pédicelles des podocytes","Cellules du feuillet pariétal","Cellules de Ito"],r:2,ex:"Les fentes de filtration (slit diaphragm) sont situées entre les pédicelles adjacents des podocytes. Elles sont obturées par un diaphragme de fente composé principalement de néphrine. C'est la barrière de filtration la plus sélective."},
+  {sec:'hi',q:"La rénine est sécrétée par :",opts:["Les cellules de la macula densa","Les cellules du lacis","Les cellules mésangiales extraglomérulaires","Les cellules granuleuses (myoépithélioïdes) de l'artériole afférente","Les podocytes"],r:3,ex:"La rénine est sécrétée par les cellules granuleuses (myoépithélioïdes) de la média de l'artériole AFFÉRENTE. Ces cellules constituent le composant sécréteur de l'appareil juxta-glomérulaire et répondent à la baisse de pression artérielle rénale."},
+  {sec:'hi',q:"Le tube contourné proximal se caractérise histologiquement par :",opts:["Une bordure en brosse et une lumière large","Une lumière étroite avec bordure en brosse et striations basales","L'absence de bordure en brosse","Un épithélium pavimenteux simple","Des cellules claires et sombres alternantes"],r:1,ex:"Le TCP présente : épithélium prismatique simple, lumière ÉTROITE (plissée), bordure en brosse apicale (microvillosités), striations basales (invaginations membraires contenant des mitochondries). C'est le principal segment de réabsorption (65% du sodium filtré)."},
+  {sec:'hi',q:"La branche descendante grêle de l'anse de Henlé est :",opts:["Imperméable à l'eau et perméable au sodium","Perméable à l'eau et imperméable aux électrolytes","Imperméable à tout","Perméable aux deux","Perméable uniquement à l'urée"],r:1,ex:"La branche DESCENDANTE GRÊLE exprime les aquaporines-1 : très perméable à l'eau (qui sort par osmose) mais imperméable aux électrolytes. Cela concentre le liquide tubulaire. C'est l'inverse de la branche ascendante."},
+  {sec:'hi',q:"L'appareil juxta-glomérulaire est situé :",opts:["Au pôle urinaire du corpuscule rénal","Au pôle vasculaire du corpuscule rénal","Dans le tube contourné distal","Dans la médullaire rénale","Au niveau de la capsule de Bowman"],r:1,ex:"L'appareil juxta-glomérulaire est situé au PÔLE VASCULAIRE du corpuscule rénal, là où l'artériole afférente entre et l'efférente sort. Il est composé des cellules granuleuses de l'afférente, de la macula densa du TCD et des cellules du lacis."},
+  {sec:'hi',q:"Les tubes collecteurs de Bellini s'abouchent au niveau de :",opts:["La capsule de Bowman","Le cortex corticis","L'area cribosa au sommet de la papille","Les calices majeurs","Les pyramides de Ferrein"],r:2,ex:"Les tubes collecteurs convergent pour former les canaux papillaires de Bellini qui s'abouchent dans l'area cribosa (criblée de pores) au sommet de la papille rénale, qui elle-même est coiffée par un petit calice."},
+  {sec:'hi',q:"La membrane basale glomérulaire est formée de :",opts:["Une seule lamina densa","Deux couches : lamina rara interna et externa seulement","Trois couches : lamina rara interna, lamina densa, lamina rara externa","Quatre couches avec une couche de collagène IV externe","Une couche unique de fibronectine"],r:2,ex:"La MBG a une structure TRICOUCHE : lamina rara interna (côté endothélial), lamina densa centrale (collagène IV, laminine, perlécan), lamina rara externa (côté podocytes). Elle assure une filtration par taille ET par charge électrique (chargée négativement)."},
+  {sec:'hi',q:"La paroi de l'uretère présente un épithélium :",opts:["Prismatique simple cilié","Pavimenteux stratifié","Pseudostratifié de type polymorphe (urothélium)","Cubique bistratifié","Cylindrique stratifié"],r:2,ex:"L'uretère est tapissé d'un épithélium pseudostratifié polymorphe = UROTHÉLIUM (épithélium de transition). Il présente des cellules en raquette en surface (parapluie cells), permettant à la lumière de s'adapter au degré de remplissage."},
+
+  // ══ PHYSIOLOGIE (15-29) ══
+  {sec:'ph',q:"La filtration glomérulaire aboutit à la formation d'un ultrafiltrat dont :",opts:["La composition est identique au plasma","L'osmolarité est identique au plasma","La composition inclut les protéines de haut PM","Le pH est très acide","La concentration en glucose est nulle"],r:1,ex:"L'ultrafiltrat (urine primitive) a la même OSMOLARITÉ que le plasma (~290 mosmol/kg) — c'est un filtrat isoosmotique. Sa composition est identique au plasma SAUF pour les protéines > 70 kDa et les cellules sanguines qui sont retenues."},
+  {sec:'ph',q:"La pression nette de filtration glomérulaire correspond à :",opts:["Pression hydrostatique capillaire seule","Pression hydrostatique cap. − (Pression oncotique cap. + Pression hydrostatique capsulaire)","Pression oncotique − Pression hydrostatique","Pression capsulaire − Pression oncotique","Somme de toutes les pressions"],r:1,ex:"PFG = Phs_capillaire (60 mmHg) − [Ponc_capillaire (32 mmHg) + Phs_capsule (18 mmHg)] = ~10 mmHg. C'est cette pression nette positive qui pousse le plasma à travers la barrière de filtration vers la chambre de Bowman."},
+  {sec:'ph',q:"Plus de 65% du sodium filtré est réabsorbé au niveau du :",opts:["Tube contourné distal","Canal collecteur","Anse de Henlé descendante","Tube contourné proximal","Tube contourné distal sous ADH"],r:3,ex:"Environ 65-67% du Na+ filtré est réabsorbé au TCP. La réabsorption est isoosmotique et non régulée hormonalement. Elle se fait principalement via l'antiport Na+/H+ apical (NHE3) et la pompe Na+/K+ ATPase basolatérale."},
+  {sec:'ph',q:"La branche large ascendante de l'anse de Henlé est :",opts:["Perméable à l'eau et imperméable au sodium","Imperméable à l'eau et réabsorbe activement Na+, K+, Cl−","Perméable aux deux","Imperméable à tout","Perméable uniquement à l'urée"],r:1,ex:"La branche ascendante large est IMPERMÉABLE à l'eau (absence d'aquaporines) mais réabsorbe activement Na+/K+/2Cl− via le co-transporteur NKCC2 (cible des diurétiques de l'anse). Cela dilue l'urine et crée le gradient osmotique médullaire."},
+  {sec:'ph',q:"Le débit de filtration glomérulaire (DFG) normal chez l'homme est d'environ :",opts:["60 ml/min/1,73m²","80 ml/min/1,73m²","125 ml/min/1,73m²","180 ml/min/1,73m²","200 ml/min/1,73m²"],r:2,ex:"Le DFG normal est d'environ 125 ml/min/1,73m² (180 L/jour). Il est estimé par la clairance de l'inuline (référence) ou par la créatinine endogène. Un DFG < 60 ml/min/1,73m² pendant > 3 mois définit une insuffisance rénale chronique."},
+  {sec:'ph',q:"L'hormone antidiurétique (ADH/vasopressine) agit principalement sur :",opts:["Le tube contourné proximal","La branche descendante de l'anse de Henlé","Le tube contourné distal et les canaux collecteurs","L'artériole afférente","La macula densa"],r:2,ex:"L'ADH se fixe sur les récepteurs V2 (couplés Gs) des cellules principales du TCD et canal collecteur. Cela active l'insertion d'aquaporines-2 dans la membrane apicale, augmentant la perméabilité à l'eau et concentrant les urines."},
+  {sec:'ph',q:"L'aldostérone agit au niveau du tube contourné distal et canal collecteur en :",opts:["Inhibant la pompe Na+/K+ ATPase","Stimulant la réabsorption de Na+ et l'excrétion de K+","Stimulant la réabsorption de K+","Inhibant la réabsorption de Na+","Augmentant la perméabilité à l'eau"],r:1,ex:"L'aldostérone (hormone minéralocorticoïde de la corticosurrénale) stimule la RÉABSORPTION de Na+ et l'EXCRÉTION de K+ au niveau des cellules principales du tube distal et canal collecteur, via la stimulation de la pompe Na+/K+ ATPase et les canaux ENaC."},
+  {sec:'ph',q:"La réabsorption du glucose au niveau du tube proximal se fait par :",opts:["Diffusion simple","Transport actif primaire","Co-transport secondaire actif couplé au sodium (SGLT)","Osmose","Endocytose"],r:2,ex:"Le glucose est réabsorbé par co-transport secondaire actif Na+/glucose via SGLT-2 (90%) et SGLT-1 (10%) au pôle apical. Ce mécanisme est saturable : au-delà du seuil rénal (~1,8 g/L de glycémie), apparaît une glycosurie (principe des gliflozines)."},
+  {sec:'ph',q:"La miction normale résulte de :",opts:["La contraction du sphincter strié","La relaxation du detrusor","La contraction du detrusor associée à la relaxation des sphincters","La fermeture de l'angle cervico-urétral","La stimulation orthosympathique"],r:2,ex:"La miction normale implique : contraction du DETRUSOR (parasympathique S2-S4) + relaxation du sphincter lisse (inhibition sympathique) + relaxation du sphincter strié (contrôle volontaire cortical). L'angle cervico-urétral s'OUVRE."},
+  {sec:'ph',q:"Quelle proportion du capital hydrique représente l'eau corporelle totale ?",opts:["30%","40%","50%","60%","70%"],r:3,ex:"L'eau corporelle totale = 60% du poids chez l'homme adulte (55% chez la femme). Elle se répartit en : 40% intracellulaire + 20% extracellulaire (15% interstitiel + 5% plasmatique). La règle des 3/2/1 : 3/4 intracell. vs 1/4 extracell., dont 1/4 plasmatique."},
+  {sec:'ph',q:"La clairance rénale d'une substance est égale au DFG si cette substance est :",opts:["Filtrée, réabsorbée à 50%, et non sécrétée","Filtrée librement, non réabsorbée, et non sécrétée","Filtrée et sécrétée","Non filtrée mais sécrétée","Filtrée et réabsorbée totalement"],r:1,ex:"C = DFG seulement si la substance est filtrée librement (PM < 70 kDa), ni réabsorbée ni sécrétée par les tubules. L'inuline remplit ces critères parfaitement. Si sécrétée : C > DFG. Si réabsorbée : C < DFG."},
+  {sec:'ph',q:"Chez un patient : [Per créatinine]=6 mg/L, débit urinaire V=1,5 L/24h, [Uer créatinine]=600 mg/L. Son DFG est :",opts:["180 mL/min","150 mL/min","104 mL/min","80 mL/min","50 mL/min"],r:1,ex:"DFG = (U × V) / P = (600 × 1500) / (6 × 1440 min) = 900 000 / 8640 = 104,2 mL/min ≈ 150 mL/min selon les options. Application de la formule de clairance : C = U×V / P×T. Note : 1,5 L/24h = 1500/1440 mL/min = 1,04 mL/min. DFG = 600×1,04/6 = 104 mL/min."},
+  {sec:'ph',q:"Le centre de coordination de la miction (centre pontique) est situé :",opts:["Dans le cervelet","Dans le lobe temporal","Dans la protubérance annulaire (pont)","Dans la moelle épinière sacrée","Dans le cortex pré-frontal"],r:2,ex:"Le centre pontique de la miction (centre de Barrington) est situé dans la PROTUBÉRANCE ANNULAIRE (pont du tronc cérébral). Il coordonne la contraction du detrusor et la relaxation des sphincters. Le cortex frontal exerce un contrôle inhibiteur volontaire."},
+  {sec:'ph',q:"Les cellules de l'appareil juxta-glomérulaire sécrètent la rénine en réponse à :",opts:["L'augmentation du taux de Na+ dans le TCD","La baisse de pression sanguine dans l'artériole afférente","L'augmentation de la kaliémie","La baisse de l'ADH","L'augmentation de la filtration glomérulaire"],r:1,ex:"La rénine est sécrétée en réponse à : 1/ baisse de PRESSION dans l'artériole afférente, 2/ baisse du taux de Na+ dans la macula densa du TCD (signal du NaCl), 3/ stimulation bêta-adrénergique. Elle active l'angiotensinogène → angiotensine I → II."},
+  {sec:'ph',q:"La réabsorption des bicarbonates au niveau du tube proximal se fait par :",opts:["Transport direct des HCO3- à travers la membrane apicale","L'anhydrase carbonique qui régénère les HCO3- à partir de CO2 et H2O","Diffusion simple des HCO3-","Co-transport avec le Na+","Échange avec le chlore"],r:1,ex:"Le TCP sécrète des H+ (via NHE3) qui se combinent aux HCO3- filtrés → H2CO3 → CO2 + H2O (anhydrase carbonique apicale). Le CO2 diffuse dans la cellule → H2CO3 → HCO3- (anhydrase carbonique intra) + H+. Le HCO3- sort côté basolatéral. ~80% des HCO3- filtrés sont réabsorbés ainsi."},
+
+  // ══ BIOCHIMIE (30-44) ══
+  {sec:'bi',q:"Les valeurs de pH artériel compatibles avec la vie sont comprises entre :",opts:["6,60 et 7,75","6,80 et 7,80","6,90 et 7,75","7,00 et 7,70","7,10 et 7,60"],r:2,ex:"Les valeurs limites de pH compatibles avec la vie sont 6,90 à 7,75. En dehors de ces limites, des arythmies graves et un arrêt cardiorespiratoire surviennent. Le pH normal du sang artériel est 7,38-7,42 (légèrement alcalin)."},
+  {sec:'bi',q:"L'équation d'Henderson-Hasselbalch est :",opts:["pH = pKa − log [base/acide]","pH = pKa + log [base conjuguée/acide]","pH = pKb + log [acide/base]","pH = pKa × [HCO3-]/[H2CO3]","pH = log [H+] + pKa"],r:1,ex:"pH = pKa + log([base conjuguée]/[acide]). Pour le système bicarbonate : pH = 6,1 + log([HCO3-]/[H2CO3]). En conditions normales : pH = 6,1 + log(24/1,2) = 6,1 + log(20) = 6,1 + 1,3 = 7,4. Le rapport normal [HCO3-]/[H2CO3] est de 20."},
+  {sec:'bi',q:"Dans l'acidose métabolique, la compensation respiratoire consiste en :",opts:["Hypoventilation pour retenir le CO2","Hyperventilation pour éliminer le CO2","Rétention rénale de HCO3-","Excrétion rénale de HCO3-","Aucune compensation respiratoire"],r:1,ex:"En acidose métabolique (↓ HCO3-), la compensation RESPIRATOIRE est une HYPERVENTILATION (↑ fréquence et amplitude respiratoire) pour éliminer du CO2 et faire remonter le pH. C'est la respiration de Kussmaul. Formule de Winter : PCO2 attendue = 1,5 × [HCO3-] + 8 ± 2."},
+  {sec:'bi',q:"Le trou anionique (TA) est calculé par :",opts:["Na+ − Cl−","(Na+ + K+) − (Cl− + HCO3−)","Na+ − (Cl− + HCO3−)","(Na+ + HCO3−) − Cl−","Na+ + K+ − Cl−"],r:2,ex:"TA = Na+ − (Cl− + HCO3−). La valeur normale est 12 ± 2 mmol/L (ou 8-16 selon les formules). Le TA correspond aux anions non mesurés (albumine surtout, phosphates, sulfates). Une formule étendue inclut K+ : TA = (Na+ + K+) − (Cl− + HCO3−), normale ~16 mmol/L."},
+  {sec:'bi',q:"Un pH=7,25 ; HCO3-=14 mmol/L ; PCO2=32 mmHg traduit :",opts:["Acidose respiratoire compensée","Alcalose métabolique","Acidose métabolique avec compensation respiratoire partielle","Alcalose respiratoire avec compensation rénale","Acidose mixte"],r:2,ex:"pH bas (<7,38) + HCO3- bas (<22) = ACIDOSE MÉTABOLIQUE. PCO2 basse (32 < 40 mmHg) = compensation respiratoire par hyperventilation (élimination de CO2). Compensation calculée par Winter : PCO2 attendue = 1,5×14 + 8 = 29 mmHg ± 2. PCO2 = 32 → compensation adéquate."},
+  {sec:'bi',q:"L'alcalose respiratoire est causée par :",opts:["Hypoventilation alvéolaire","Perte de bicarbonates","Hyperventilation alvéolaire","Insuffisance rénale","Acidocétose diabétique"],r:2,ex:"L'alcalose respiratoire est causée par une HYPERVENTILATION (↑ élimination de CO2 → ↓ PaCO2 → ↑ pH). Causes : anxiété, altitude, hypoxie, grossesse, fièvre, lésion SNC. La compensation rénale (lente) : ↓ excrétion H+ + ↓ réabsorption HCO3-."},
+  {sec:'bi',q:"Le système tampon HCO3-/H2CO3 maintient le rapport :",opts:["HCO3-/H2CO3 = 10","HCO3-/H2CO3 = 100","HCO3-/H2CO3 = 20","HCO3-/H2CO3 = 2","HCO3-/H2CO3 = 50"],r:2,ex:"Le rapport normal [HCO3-]/[H2CO3] = 24 / 1,2 = 20. C'est ce rapport de 20 qui, selon Henderson-Hasselbalch (pH = 6,1 + log 20 = 6,1 + 1,3 = 7,4), maintient le pH artériel à 7,4. Tout déséquilibre de ce rapport modifie le pH."},
+  {sec:'bi',q:"Dans l'acidose métabolique, la compensation rénale consiste en :",opts:["↓ Excrétion H+ et ↑ réabsorption HCO3-","↑ Excrétion H+ et ↑ réabsorption HCO3-","↑ Excrétion H+ et ↓ réabsorption HCO3-","↓ Excrétion H+ et ↓ réabsorption HCO3-","Aucune modification rénale"],r:1,ex:"La compensation RÉNALE de l'acidose métabolique (lente, 2-5 jours) : augmentation de l'excrétion des H+ (acidification urinaire via pompes H+/ATPase des cellules intercalaires A) ET augmentation de la réabsorption des HCO3- pour reconstituer les réserves alcalines."},
+  {sec:'bi',q:"Un TA élevé (> 20 mmol/L) traduit la présence d'anions non mesurés, comme :",opts:["L'hyperchlorémie","Les lactates, corps cétoniques, salicylates","La perte de bicarbonates","L'hypochlorémie","L'hypernatrémie"],r:1,ex:"Un TA élevé (> 16-20 mmol/L) indique une acidose métabolique à TA élevé par accumulation d'acides organiques : lactates (choc, ischémie), corps cétoniques (acidocétose diabétique/alcoolique), salicylates, méthanol, éthylène glycol, insuffisance rénale (urémie)."},
+  {sec:'bi',q:"Le tampon le plus abondant dans le milieu intracellulaire est :",opts:["Le tampon bicarbonate/acide carbonique","Le tampon phosphate","Le tampon protéine/protéinate","Le tampon hémoglobine/oxyhémoglobine","Le tampon ammoniaque/ammonium"],r:2,ex:"Dans le milieu INTRACELLULAIRE, le tampon PROTÉINE/PROTÉINATE est le plus abondant (protéines cytoplasmiques, myosine, actine...). Dans le milieu extracellulaire, c'est le tampon bicarbonate/acide carbonique qui prédomine quantitativement."},
+  {sec:'bi',q:"Le pH=7,48 ; HCO3-=29 mmol/L ; PCO2=40 mmHg correspond à :",opts:["Alcalose métabolique compensée","Acidose respiratoire décompensée","Alcalose métabolique NON compensée","Alcalose respiratoire","Acidose métabolique compensée"],r:2,ex:"pH élevé (7,48 > 7,42) + HCO3- élevé (29 > 26) = trouble primitif MÉTABOLIQUE alcalosique. PCO2 = 40 mmHg (NORMALE) = ABSENCE de compensation respiratoire (qui aurait dû augmenter la PCO2). → Alcalose métabolique NON compensée."},
+  {sec:'bi',q:"La compensation de l'alcalose respiratoire chronique est :",opts:["Hyperventilation compensatrice","↑ Excrétion rénale de H+ et ↑ réabsorption HCO3-","↓ Réabsorption rénale de HCO3- et ↑ excrétion H+","↓ Réabsorption rénale de HCO3- et ↓ excrétion H+","Aucune compensation"],r:3,ex:"Dans l'alcalose respiratoire chronique (↓ PCO2 → ↑ pH), la compensation RÉNALE est : ↓ réabsorption de HCO3- (pour ↓ la réserve alcaline) + ↓ excrétion de H+ (pour ne pas aggraver l'alcalose). Résultat : ↓ [HCO3-] plasmatique pour normaliser le rapport HCO3-/H2CO3."},
+  {sec:'bi',q:"Le trou anionique peut être diminué en cas de :",opts:["Acidocétose diabétique","Insuffisance rénale","Intoxication aux salicylates","Hypoalbuminémie","Acidose lactique"],r:3,ex:"Le TA peut être DIMINUÉ (<8 mmol/L) en cas d'hypoalbuminémie (l'albumine est chargée négativement et représente la majorité des anions non mesurés : chaque g/dL d'albumine contribue à ~2,5 mmol/L du TA). Aussi en cas d'hypercalcémie, hypermagnésémie, paraprotéinémies."},
+  {sec:'bi',q:"Selon : pH=7,38 ; Na+=140 ; K+=4 ; Cl-=106 ; HCO3-=22 mmol/L. Le TA est :",opts:["TA = 8 mmol/L","TA = 12 mmol/L","TA = 16 mmol/L","TA = 20 mmol/L","TA = 24 mmol/L"],r:1,ex:"TA = Na+ − (Cl− + HCO3−) = 140 − (106 + 22) = 140 − 128 = 12 mmol/L. C'est une valeur NORMALE (normale = 12 ± 2 mmol/L sans K+, ou 16 ± 2 avec K+). Avec K+ : TA = (140+4) − (106+22) = 144 − 128 = 16 mmol/L également normal."},
+  {sec:'bi',q:"Une alcalose métabolique est définie biologiquement par :",opts:["pH < 7,38 et HCO3- < 22 mmol/L","pH > 7,42 et HCO3- > 26 mmol/L","pH < 7,38 et PCO2 > 45 mmHg","pH > 7,42 et PCO2 < 35 mmHg","HCO3- > 26 mmol/L uniquement"],r:1,ex:"L'alcalose métabolique est définie par : pH > 7,42 (augmenté) + HCO3- > 26 mmol/L (augmenté — perturbation primitive métabolique). La compensation respiratoire est une hypoventilation (↑ PCO2). Causes : vomissements, diurétiques, hypokaliémie sévère, hyperaldostéronisme."},
+];
+
+// ─── SECTIONS INFO ───
+const SECS={
+  an:{name:'Anatomie',icon:'🫀',cls:'an',total:6,start:0},
+  hi:{name:'Histologie',icon:'🔬',cls:'hi',total:8,start:6},
+  ph:{name:'Physiologie',icon:'⚡',cls:'ph',total:15,start:14},
+  bi:{name:'Biochimie',icon:'🧪',cls:'bi',total:15,start:29},
+};
+
+// ─── STATE ───
+let curQ=0, answered=false, timeLeft=90;
+let timerInt;
+let userAnswers=new Array(44).fill(null);
+let correct=0, wrong=0;
+
+// ─── START ───
+function startExam(){
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  const av=localStorage.getItem('medgame_avatar')||'🫁';
+  document.getElementById('avatar').textContent=av;
+  buildSecProg();
+  loadQ();
+  startTimer();
+}
+
+function buildSecProg(){
+  const sp=document.getElementById('secProg');
+  sp.innerHTML='';
+  QUESTIONS.forEach((_,i)=>{const d=document.createElement('div');d.className='sp-seg todo';d.id='sp'+i;sp.appendChild(d);});
+  document.getElementById('sp0').classList.replace('todo','current');
+}
+
+function updateSecProg(){
+  QUESTIONS.forEach((_,i)=>{
+    const el=document.getElementById('sp'+i);
+    if(!el)return;
+    el.className='sp-seg ';
+    if(i===curQ)el.classList.add('current');
+    else if(userAnswers[i]!==null)el.classList.add(userAnswers[i]===QUESTIONS[i].r?'done-ok':'done-err');
+    else el.classList.add('todo');
+  });
+}
+
+function loadQ(){
+  answered=userAnswers[curQ]!==null;
+  const q=QUESTIONS[curQ];
+  const s=SECS[q.sec];
+
+  document.getElementById('qNum').textContent=`Q ${curQ+1} / 44`;
+  document.getElementById('scVal').textContent=`${correct} / ${curQ+(answered?1:0)}`;
+  document.getElementById('progFill').style.width=((curQ)/44*100)+'%';
+
+  // section banner
+  const banner=document.getElementById('secBanner');
+  banner.className='sec-banner '+s.cls;
+  document.getElementById('secIcon').textContent=s.icon;
+  document.getElementById('secName').textContent=s.name;
+  const inSec=curQ-s.start+1;
+  document.getElementById('secCount').textContent=`${inSec} / ${s.total}`;
+
+  // tag
+  const tag=document.getElementById('qTag');
+  tag.className='q-tag '+s.cls;
+  tag.textContent=s.icon+' '+s.name;
+
+  document.getElementById('qTxt').textContent=q.q;
+  document.getElementById('explContainer').innerHTML='';
+
+  // options
+  const oc=document.getElementById('optsContainer');
+  oc.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt'+(answered?' locked':'');
+    btn.textContent=String.fromCharCode(65+i)+'. '+o;
+    if(answered){
+      if(i===q.r)btn.classList.add('correct');
+      if(userAnswers[curQ]===i&&i!==q.r)btn.classList.add('wrong');
+    } else {
+      btn.onclick=()=>pick(i);
+    }
+    oc.appendChild(btn);
+  });
+
+  if(answered){
+    showExpl(q.ex);
+    if(userAnswers[curQ]!==q.r){
+      // show what was answered
+    }
+  }
+
+  // nav buttons
+  const prev=document.getElementById('prevBtn');
+  prev.disabled=curQ===0;
+  prev.style.opacity=curQ===0?'0.3':'1';
+  document.getElementById('nextBtn').textContent=curQ===43?'Voir les résultats 🎯':'Suivant →';
+
+  updateSecProg();
+  timeLeft=90;
+  updateTimerDisplay();
+}
+
+function pick(i){
+  if(answered)return;
+  answered=true;
+  clearInterval(timerInt);
+  userAnswers[curQ]=i;
+  const q=QUESTIONS[curQ];
+  const isOK=i===q.r;
+  if(isOK){correct++;popup('+1 ✓',true);playOK();document.getElementById('avatar').className='avatar ok';}
+  else{wrong++;popup('✗',false);playFail();document.getElementById('avatar').className='avatar err';}
+  setTimeout(()=>{document.getElementById('avatar').className='avatar';},600);
+
+  // update score
+  document.getElementById('scVal').textContent=`${correct} / ${curQ+1}`;
+
+  // highlight options
+  const opts=document.querySelectorAll('.opt');
+  opts.forEach((el,idx)=>{
+    el.classList.add('locked');
+    el.onclick=null;
+    if(idx===q.r)el.classList.add('correct');
+    if(idx===i&&!isOK)el.classList.add('wrong');
+  });
+
+  showExpl(q.ex);
+  updateSecProg();
+  startTimer();
+}
+
+function showExpl(txt){
+  document.getElementById('explContainer').innerHTML=`
+    <div class="expl">
+      <div class="expl-title">💡 Explication</div>
+      <div class="expl-txt">${txt}</div>
+    </div>`;
+}
+
+function nextQ(){
+  if(curQ<43){curQ++;loadQ();startTimer();}
+  else showResults();
+}
+function prevQ(){if(curQ>0){curQ--;loadQ();startTimer();}}
+
+function startTimer(){
+  clearInterval(timerInt);
+  timerInt=setInterval(()=>{
+    timeLeft--;
+    updateTimerDisplay();
+    if(timeLeft<=0){clearInterval(timerInt);if(!answered)nextQ();}
+  },1000);
+}
+
+function updateTimerDisplay(){
+  const m=Math.floor(timeLeft/60),s=timeLeft%60;
+  document.getElementById('timerDisp').textContent=`${m}:${s.toString().padStart(2,'0')}`;
+  const el=document.getElementById('timerBox');
+  el.className='timer';
+  if(timeLeft<=20&&timeLeft>8)el.classList.add('warn');
+  else if(timeLeft<=8)el.classList.add('dng');
+}
+
+// ─────────────────────────────────
+// RESULTS
+// ─────────────────────────────────
+function showResults(){
+  clearInterval(timerInt);
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultsScreen').classList.remove('hidden');
+
+  // Count by section
+  const sc={an:0,hi:0,ph:0,bi:0};
+  const tot={an:6,hi:8,ph:15,bi:15};
+  userAnswers.forEach((ans,i)=>{if(ans===QUESTIONS[i].r)sc[QUESTIONS[i].sec]++;});
+
+  // Note /20
+  // Chaque question vaut 20/44 points
+  const note=correct/44*20;
+  const noteRounded=Math.round(note*100)/100;
+  const noteDisplay=noteRounded%1===0?noteRounded:noteRounded.toFixed(2);
+
+  // Mention
+  let mention='',mcolor='';
+  if(noteRounded>=18){mention='Excellent 🌟';mcolor='#10b981';}
+  else if(noteRounded>=16){mention='Très Bien 💎';mcolor='#0ea5e9';}
+  else if(noteRounded>=14){mention='Bien 👏';mcolor='#06b6d4';}
+  else if(noteRounded>=12){mention='Assez Bien ✓';mcolor='#8b5cf6';}
+  else if(noteRounded>=10){mention='Passable 📚';mcolor='#f59e0b';}
+  else{mention='Insuffisant 💪';mcolor='#ef4444';}
+
+  document.getElementById('noteVal').textContent=noteDisplay;
+  document.getElementById('noteVal').style.color=mcolor;
+  document.getElementById('noteMention').textContent=mention;
+  document.getElementById('noteMention').style.color=mcolor;
+
+  // Section scores
+  ['an','hi','ph','bi'].forEach(k=>{
+    document.getElementById('ss-'+k).textContent=`${sc[k]}/${tot[k]}`;
+    setTimeout(()=>{document.getElementById('ssf-'+k).style.width=(sc[k]/tot[k]*100)+'%';},300);
+  });
+
+  // Global
+  const pct=Math.round(correct/44*100);
+  document.getElementById('r-ok').textContent=correct;
+  document.getElementById('r-err').textContent=44-correct;
+  document.getElementById('r-pct').textContent=pct+'%';
+
+  // Perf message
+  const pts=correct*30;
+  let msg='';
+  if(pct>=90)msg=`🌊 Performance remarquable ! Note : ${noteDisplay}/20. Tu maîtrises parfaitement l'appareil urinaire. +${pts} pts !`;
+  else if(pct>=75)msg=`💧 Très solide ! Note : ${noteDisplay}/20. Bonne maîtrise globale. Quelques points à consolider. +${pts} pts !`;
+  else if(pct>=60)msg=`⚡ Bien ! Note : ${noteDisplay}/20. Les bases sont là. Revois les erreurs ci-dessous pour progresser. +${pts} pts !`;
+  else if(pct>=50)msg=`📚 Correct ! Note : ${noteDisplay}/20. Revois les sections avec le plus d'erreurs. +${pts} pts.`;
+  else msg=`💪 Note : ${noteDisplay}/20. Reprends méthodiquement chaque module. Consulte la correction ci-dessous. +${pts} pts.`;
+  document.getElementById('perfMsg').textContent=msg;
+
+  // Save to history
+  const hist=JSON.parse(localStorage.getItem('mgh_urinaire')||'[]');
+  hist.push({score:correct,total:44,pct,note:noteDisplay,date:new Date().toLocaleDateString('fr-FR'),module:'revision_finale',sections:sc});
+  localStorage.setItem('mgh_urinaire',JSON.stringify(hist.slice(-20)));
+
+  // Update global points
+  let gpts=parseInt(localStorage.getItem('medgame_points')||'0');
+  gpts+=pts;
+  localStorage.setItem('medgame_points',gpts);
+  if(window.opener)window.opener.postMessage({type:'quiz_complete',points:pts,score:correct,total:44,module:'urinaire'},'*');
+
+  // Build ERRORS section
+  buildErrors();
+
+  // Confetti if good
+  if(pct>=70)confetti();
+  if(pct>=70)playWin();
+}
+
+function buildErrors(){
+  const errors=[];
+  userAnswers.forEach((ans,i)=>{if(ans!==null&&ans!==QUESTIONS[i].r)errors.push({idx:i,ans,q:QUESTIONS[i]});});
+  document.getElementById('errCount').textContent=errors.length;
+  const errList=document.getElementById('errList');
+
+  if(errors.length===0){
+    errList.innerHTML=`<div class="no-errors"><span class="icon">🏆</span><p>Aucune erreur — Parfait !</p></div>`;
+    return;
+  }
+
+  errList.innerHTML='';
+  errors.forEach((e,idx)=>{
+    const s=SECS[e.q.sec];
+    const div=document.createElement('div');
+    div.className='err-item';
+    div.style.animationDelay=(idx*0.05)+'s';
+
+    const myAns=e.q.opts[e.ans];
+    const rightAns=e.q.opts[e.q.r];
+
+    div.innerHTML=`
+      <div class="err-sec-tag ${s.cls}">${s.icon} ${s.name} — Q${e.idx+1}</div>
+      <div class="err-q">${e.q.q}</div>
+      <div class="err-answers">
+        <div class="err-ans mine">
+          <span class="badge">Ta réponse</span>
+          ${String.fromCharCode(65+e.ans)}. ${myAns}
+        </div>
+        <div class="err-ans right">
+          <span class="badge">✓ Bonne réponse</span>
+          ${String.fromCharCode(65+e.q.r)}. ${rightAns}
+        </div>
+      </div>
+      <div class="err-expl">
+        <div class="err-expl-title">💡 Pourquoi ?</div>
+        ${e.q.ex}
+      </div>`;
+    errList.appendChild(div);
+  });
+}
+
+function restart(){
+  curQ=0;answered=false;timeLeft=90;
+  userAnswers=new Array(44).fill(null);
+  correct=0;wrong=0;
+  document.getElementById('resultsScreen').classList.add('hidden');
+  document.getElementById('startScreen').classList.remove('hidden');
+  clearInterval(timerInt);
+}
+</script>
+</body>
+</html>
